@@ -1,0 +1,37 @@
+# Render.com one-click deploy config
+services:
+  - type: web
+    name: lexledger
+    runtime: python
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate
+    startCommand: gunicorn musimahq.wsgi --bind 0.0.0.0:$PORT --workers 2
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: "lexledger.onrender.com lexledger.io www.lexledger.io"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: lexledger-db
+          property: connectionString
+      - key: EMAIL_BACKEND
+        value: django.core.mail.backends.smtp.EmailBackend
+      - key: EMAIL_HOST
+        value: smtp.gmail.com
+      - key: EMAIL_PORT
+        value: "587"
+      - key: EMAIL_HOST_USER
+        sync: false
+      - key: EMAIL_HOST_PASSWORD
+        sync: false
+      - key: DEFAULT_FROM_EMAIL
+        value: "Lex&Ledger <editor@lexledger.io>"
+      - key: CONTACT_EMAIL
+        value: editor@lexledger.io
+
+databases:
+  - name: lexledger-db
+    databaseName: lexledger
+    plan: free

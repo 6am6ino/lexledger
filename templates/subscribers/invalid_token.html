@@ -1,0 +1,43 @@
+{% extends "blog/base.html" %}
+{% block title %}
+{% if "confirmed" == "invalid_token" %}Subscription Confirmed
+{% elif "thanks" == "invalid_token" %}Check Your Inbox
+{% elif "unsubscribed" == "invalid_token" %}Unsubscribed
+{% elif "unsubscribe_confirm" == "invalid_token" %}Confirm Unsubscribe
+{% else %}Invalid Link
+{% endif %} — Lex&Ledger{% endblock %}
+{% block content %}
+<section style="min-height:60vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 24px;">
+  <div>
+    <div style="font-size:3rem;margin-bottom:16px;">
+      {% if "invalid_token" == "confirmed" or "invalid_token" == "thanks" %}✅
+      {% elif "invalid_token" == "unsubscribed" %}👋
+      {% elif "invalid_token" == "invalid_token" %}⚠️
+      {% else %}🔒{% endif %}
+    </div>
+    <h1 style="font-family:var(--font-display);font-size:1.8rem;color:var(--text-0);margin-bottom:12px;">
+      {% if "invalid_token" == "confirmed" %}Subscription Confirmed!
+      {% elif "invalid_token" == "thanks" %}Check Your Inbox
+      {% elif "invalid_token" == "unsubscribed" %}You've Been Unsubscribed
+      {% elif "invalid_token" == "invalid_token" %}Invalid or Expired Link
+      {% else %}Confirm Unsubscribe{% endif %}
+    </h1>
+    <p style="color:var(--text-2);max-width:420px;margin:0 auto 28px;line-height:1.7;">
+      {% if "invalid_token" == "confirmed" %}You're now subscribed to Lex&Ledger. Expect rigorous, independent analysis on law, AI, and technology — delivered free.
+      {% elif "invalid_token" == "thanks" %}We sent a confirmation link to your email. Please check your inbox (and spam folder) and click the link to confirm your subscription.
+      {% elif "invalid_token" == "unsubscribed" %}You've been removed from the Lex&Ledger mailing list. You won't receive any further emails.
+      {% elif "invalid_token" == "invalid_token" %}This confirmation link is invalid or has expired. Please try subscribing again.
+      {% else %}Are you sure you want to unsubscribe from Lex&Ledger?{% endif %}
+    </p>
+    {% if "invalid_token" == "unsubscribe_confirm" %}
+    <form method="post" style="display:inline;">
+      {% csrf_token %}
+      <button type="submit" class="btn-primary-ll" style="background:linear-gradient(135deg,#ef4444,#dc2626);">Confirm Unsubscribe</button>
+    </form>
+    <a href="{% url 'blog:index' %}" class="btn-outline-ll" style="margin-left:10px;">Cancel</a>
+    {% else %}
+    <a href="{% url 'blog:index' %}" class="btn-primary-ll"><i class="bi bi-house"></i> Back to Lex&Ledger</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

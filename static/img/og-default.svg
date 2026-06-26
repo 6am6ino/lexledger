@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0a0a"/>
+      <stop offset="100%" style="stop-color:#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g stroke="rgba(255,255,255,0.04)" stroke-width="1">
+    <line x1="0" y1="126" x2="1200" y2="126"/><line x1="0" y1="252" x2="1200" y2="252"/>
+    <line x1="0" y1="378" x2="1200" y2="378"/><line x1="0" y1="504" x2="1200" y2="504"/>
+    <line x1="240" y1="0" x2="240" y2="630"/><line x1="480" y1="0" x2="480" y2="630"/>
+    <line x1="720" y1="0" x2="720" y2="630"/><line x1="960" y1="0" x2="960" y2="630"/>
+  </g>
+  <circle cx="600" cy="315" r="350" fill="#c1121f" opacity="0.04"/>
+  <rect x="0" y="0" width="1200" height="3" fill="#c1121f"/>
+  <rect x="520" y="240" width="50" height="50" rx="8" fill="#c1121f"/>
+  <text x="530" y="277" font-family="Georgia,serif" font-size="32" font-weight="700" fill="white">M</text>
+  <text x="600" y="277" font-family="Georgia,serif" font-size="48" font-weight="700" fill="#f2f2f2" text-anchor="middle">musimaHQ</text>
+  <text x="600" y="330" font-family="Arial,sans-serif" font-size="16" fill="rgba(242,242,242,0.4)" text-anchor="middle" letter-spacing="0.12em">LAW &amp; TECHNOLOGY IN AFRICA</text>
+  <line x1="400" y1="380" x2="800" y2="380" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <text x="600" y="420" font-family="Arial,sans-serif" font-size="13" fill="rgba(242,242,242,0.25)" text-anchor="middle" letter-spacing="0.08em">FINTECH · DATA PROTECTION · AI LAW · STARTUP LAW</text>
+</svg>

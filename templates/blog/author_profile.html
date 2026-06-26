@@ -1,0 +1,258 @@
+{% extends "blog/base.html" %}
+{% load static %}
+{% load blog_tags %}
+{% block title %}Juma Musima Kelvin — Author · Lex&Ledger{% endblock %}
+{% block meta_description %}Juma Musima Kelvin is a Nairobi-based technology lawyer, legal researcher, and founder of Lex&Ledger — writing at the intersection of AI regulation, fintech law, and African digital governance.{% endblock %}
+
+{% block content %}
+
+<!-- Author Hero -->
+<section class="author-hero">
+  <div class="container-ll">
+    <div style="display:flex;align-items:flex-start;gap:32px;flex-wrap:wrap;">
+      <!-- Avatar -->
+      <div class="author-avatar-lg">JK</div>
+
+      <!-- Info -->
+      <div style="flex:1;min-width:280px;">
+        <div class="section-eyebrow" style="margin-bottom:10px;"><span>Author</span></div>
+        <h1 class="author-name-big">Juma Musima Kelvin</h1>
+        <div class="author-title">Technology Lawyer · Legal Researcher · Founder</div>
+        <p class="author-bio">
+          Final-year LLB candidate at the University of Nairobi School of Law, specialising in Technology Law, Digital Governance, and Intellectual Property. Founder of Lex&Ledger — independent analysis at the frontier of African law and technology. Former Judicial Attaché at Bungoma Law Courts.
+        </p>
+
+        <!-- Tags / expertise -->
+        <div class="author-tags">
+          <span class="author-tag">AI Regulation</span>
+          <span class="author-tag">Fintech Law</span>
+          <span class="author-tag">Data Protection</span>
+          <span class="author-tag">Digital Governance</span>
+          <span class="author-tag">Intellectual Property</span>
+          <span class="author-tag">Arbitration & ADR</span>
+          <span class="author-tag">Africa Tech Law</span>
+          <span class="author-tag">🇰🇪 Kenya</span>
+        </div>
+
+        <!-- CTA row -->
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+          <a href="{% url 'blog:contact' %}" class="btn-primary-ll" style="font-size:12px;padding:9px 20px;">
+            <i class="bi bi-envelope"></i> Get in Touch
+          </a>
+          <a href="https://linkedin.com/in/musima" target="_blank" rel="noopener" class="btn-outline-ll" style="font-size:12px;padding:9px 20px;">
+            <i class="bi bi-linkedin"></i> LinkedIn
+          </a>
+          <a href="#newsletter" class="btn-outline-ll" style="font-size:12px;padding:9px 20px;">
+            <i class="bi bi-envelope-paper"></i> Subscribe
+          </a>
+        </div>
+
+        <!-- Stats row -->
+        <div class="author-stats-row">
+          <div class="author-stat">
+            <div class="author-stat-val">{{ total_posts }}+</div>
+            <div class="author-stat-lbl">Articles</div>
+          </div>
+          <div class="author-stat">
+            <div class="author-stat-val">4</div>
+            <div class="author-stat-lbl">Subject Areas</div>
+          </div>
+          <div class="author-stat">
+            <div class="author-stat-val">25+</div>
+            <div class="author-stat-lbl">Cases (Judicial Attaché)</div>
+          </div>
+          <div class="author-stat">
+            <div class="author-stat-val">3</div>
+            <div class="author-stat-lbl">Languages</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Credentials & Background -->
+<section class="section" style="padding-top:72px;padding-bottom:48px;">
+  <div class="container-ll">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;" class="author-body-grid">
+
+      <!-- Left: background -->
+      <div data-animate>
+        <div class="section-eyebrow"><span>Background</span></div>
+        <h2 style="font-family:var(--font-serif);font-weight:400;font-size:1.8rem;color:var(--text-0);margin-bottom:20px;letter-spacing:-0.01em;">
+          Law at the intersection of code, capital, and society.
+        </h2>
+        <p style="color:var(--text-2);line-height:1.85;font-size:0.95rem;font-weight:300;margin-bottom:16px;">
+          I write because the convergence of law, artificial intelligence, and finance demands analysis that is simultaneously legally precise and technologically literate. Too many legal commentators speak to lawyers about technology they don't understand. Too many technologists underestimate the law. Lex&Ledger is the bridge.
+        </p>
+        <p style="color:var(--text-2);line-height:1.85;font-size:0.95rem;font-weight:300;margin-bottom:16px;">
+          My work focuses on East Africa and the broader continent — M-Pesa's regulatory evolution, Kenya's emerging AI policy, the Data Protection Act in practice — while drawing on international frameworks from the EU AI Act to Basel IV to contextualise African regulatory development.
+        </p>
+        <p style="color:var(--text-2);line-height:1.85;font-size:0.95rem;font-weight:300;margin-bottom:24px;">
+          Beyond the writing: data annotation at RWS TrainAI (building the training data that powers AI systems), active membership in the Young Arbitrators Society and Lawyers in Technology Society, trilingual capacity in English, Swahili, and Portuguese.
+        </p>
+
+        <div style="background:var(--bg-1);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px 24px;margin-top:8px;">
+          <div style="font-family:var(--font-display);font-size:9px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-3);margin-bottom:14px;">Contact</div>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-2);">
+              <i class="bi bi-envelope" style="color:var(--crimson);width:16px;"></i>
+              <a href="mailto:kalvinjuma@gmail.com" style="color:var(--text-2);transition:color 0.2s;" onmouseover="this.style.color='var(--crimson)'" onmouseout="this.style.color='var(--text-2)'">kalvinjuma@gmail.com</a>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-2);">
+              <i class="bi bi-geo-alt" style="color:var(--crimson);width:16px;"></i>
+              Nairobi, Kenya
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-2);">
+              <i class="bi bi-translate" style="color:var(--crimson);width:16px;"></i>
+              English · Swahili · Portuguese
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: credentials -->
+      <div data-animate data-animate-delay="2">
+        <div class="section-eyebrow"><span>Credentials</span></div>
+        <h3 style="font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--text-0);margin-bottom:20px;letter-spacing:-0.02em;">
+          Education, Experience & Affiliations
+        </h3>
+
+        <div class="credential-grid" style="grid-template-columns:1fr;">
+          <!-- Education -->
+          <div class="credential-card">
+            <div class="credential-icon"><i class="bi bi-mortarboard-fill"></i></div>
+            <div>
+              <h6>LLB (Hons) — University of Nairobi</h6>
+              <p>Final year · School of Law · Technology Law, Digital Governance, Intellectual Property specialisation</p>
+            </div>
+          </div>
+
+          <!-- Judicial Attaché -->
+          <div class="credential-card">
+            <div class="credential-icon"><i class="bi bi-building-check"></i></div>
+            <div>
+              <h6>Judicial Attaché — Bungoma Law Courts</h6>
+              <p>25+ cases · 30+ memoranda · KES 50M+ in financial claims handled</p>
+            </div>
+          </div>
+
+          <!-- RWS -->
+          <div class="credential-card">
+            <div class="credential-icon"><i class="bi bi-cpu"></i></div>
+            <div>
+              <h6>Data Annotator — RWS TrainAI</h6>
+              <p>Building training data for AI models · Legal text annotation and classification</p>
+            </div>
+          </div>
+
+          <!-- Certs -->
+          <div class="credential-card">
+            <div class="credential-icon"><i class="bi bi-patch-check-fill"></i></div>
+            <div>
+              <h6>Certifications</h6>
+              <p>Technology & IP Law — CIPIT/Strathmore · Public Finance Management — IPF · AI Career Essentials — ALX Africa</p>
+            </div>
+          </div>
+
+          <!-- Societies -->
+          <div class="credential-card">
+            <div class="credential-icon"><i class="bi bi-people-fill"></i></div>
+            <div>
+              <h6>Professional Societies</h6>
+              <p>Young Arbitrators Society · Lawyers in Technology Society · UoN Moot Court Society · KMUN (Committee Lead)</p>
+            </div>
+          </div>
+
+          <!-- Languages -->
+          <div class="credential-card">
+            <div class="credential-icon"><i class="bi bi-globe2"></i></div>
+            <div>
+              <h6>Languages</h6>
+              <p>English (native) · Swahili (native) · Portuguese (professional) — access to Lusophone African markets and scholarship</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Articles by this author -->
+<section class="section bg-alt" style="padding-top:72px;">
+  <div class="container-ll">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:44px;" data-animate>
+      <div>
+        <div class="section-eyebrow"><span>Writing</span></div>
+        <h2 class="section-title" style="margin-bottom:0;">Published Analysis</h2>
+      </div>
+      <a href="{% url 'blog:category_all' %}" class="btn-outline-ll" style="font-size:12px;padding:9px 18px;">
+        View All <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="articles-grid">
+      {% for post in posts %}
+      <div class="article-card-wrapper" data-animate data-animate-delay="{{ forloop.counter }}">
+        <article class="article-card">
+          <div class="article-card-img">
+            {% if post.featured_image|has_image %}
+            <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" loading="lazy">
+            {% else %}
+            <div class="post-img-placeholder" style="min-height:180px;background:linear-gradient(135deg,var(--bg-2),var(--bg-1));"></div>
+            {% endif %}
+            <span class="category-chip chip-{{ post.pillar_slug }}" style="position:absolute;top:12px;left:12px;">{{ post.pillar_label }}</span>
+          </div>
+          <div class="article-card-body">
+            <a href="{{ post.get_absolute_url }}" class="article-card-title">{{ post.title }}</a>
+            <p class="article-card-excerpt">{{ post.excerpt|truncatewords:20 }}</p>
+            <div class="article-card-meta">
+              <div class="author">
+                <div class="author-avatar">JK</div>
+                Musima Kelvin
+              </div>
+              <div class="stats">
+                <span class="read-time"><i class="bi bi-clock"></i> {{ post.read_time }}m</span>
+                <span>{{ post.published_at|date:"d M Y" }}</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      {% empty %}
+      <div style="grid-column:1/-1;text-align:center;padding:60px 0;color:var(--text-3);">
+        <p>Articles coming soon.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section id="newsletter" style="padding:0;">
+  <div class="newsletter-wrapper">
+    <div class="newsletter-inner">
+      <div class="section-eyebrow" style="justify-content:center;" data-animate><span>Stay Ahead</span></div>
+      <h2 class="newsletter-title" data-animate data-animate-delay="1">Law &amp; technology in Africa — in your inbox.</h2>
+      <p class="newsletter-sub" data-animate data-animate-delay="2">
+        Analysis from Nairobi on AI regulation, fintech law, data protection, and startup legal strategy across the continent.
+      </p>
+      <form action="{% url 'newsletter:subscribe' %}" method="post" class="newsletter-form ll-newsletter-form" data-animate data-animate-delay="3">
+        {% csrf_token %}{{ subscribe_form.website }}
+        <input type="email" name="email" placeholder="your@email.com" required autocomplete="email">
+        <button type="submit">Subscribe Free</button>
+      </form>
+      <p class="newsletter-disclaimer" data-animate data-animate-delay="4">No spam. Unsubscribe anytime. Independent editorial.</p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+@media (max-width: 768px) {
+  .author-body-grid { grid-template-columns: 1fr !important; }
+}
+</style>
+{% endblock %}

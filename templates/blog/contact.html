@@ -1,0 +1,82 @@
+{% extends "blog/base.html" %}
+{% load static %}
+{% load blog_tags %}
+{% block title %}Contact — Lex&Ledger{% endblock %}
+{% block content %}
+<section style="padding:60px 0;background:var(--bg-1);border-bottom:1px solid var(--border);">
+  <div class="container-ll">
+    <div class="section-eyebrow"><span>Contact</span></div>
+    <h1 style="font-family:var(--font-display);font-size:2.2rem;color:var(--text-0);margin-bottom:10px;">Get in Touch</h1>
+    <p style="color:var(--text-2);font-size:1rem;max-width:500px;">Editorial inquiries, corrections, collaboration proposals, and general correspondence.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container-ll" style="max-width:860px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;" class="contact-grid">
+      <div>
+        <h2 style="font-family:var(--font-display);font-size:1.4rem;color:var(--text-0);margin-bottom:24px;">Send a Message</h2>
+        {% if sent %}
+        <div style="background:var(--crimson-dim);border:1px solid var(--border-hl);border-radius:var(--radius-md);padding:24px;text-align:center;">
+          <i class="bi bi-check-circle-fill" style="color:var(--crimson);font-size:2rem;display:block;margin-bottom:10px;"></i>
+          <h4 style="color:var(--text-0);">Message sent!</h4>
+          <p style="color:var(--text-2);font-size:14px;margin:0;">We typically respond within 2 business days.</p>
+        </div>
+        {% else %}
+        <form method="post" style="display:flex;flex-direction:column;gap:16px;">
+          {% csrf_token %}
+          {{ form.website }}
+          <div>
+            <label style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-3);display:block;margin-bottom:6px;">Name</label>
+            {{ form.name }}
+          </div>
+          <div>
+            <label style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-3);display:block;margin-bottom:6px;">Email</label>
+            {{ form.email }}
+          </div>
+          <div>
+            <label style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-3);display:block;margin-bottom:6px;">Topic</label>
+            {{ form.topic }}
+          </div>
+          <div>
+            <label style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-3);display:block;margin-bottom:6px;">Message</label>
+            {{ form.message }}
+          </div>
+          <button type="submit" class="btn-primary-ll" style="font-size:13px;padding:12px 24px;align-self:flex-start;">
+            <i class="bi bi-send"></i> Send Message
+          </button>
+        </form>
+        {% endif %}
+      </div>
+      <div>
+        <h2 style="font-family:var(--font-display);font-size:1.4rem;color:var(--text-0);margin-bottom:24px;">What We Cover</h2>
+        
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="padding:16px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);">
+            <strong style="color:var(--crimson);font-size:13px;">Editorial Inquiries</strong>
+            <p style="font-size:12.5px;color:var(--text-2);margin:5px 0 0;line-height:1.5;">Article pitches, expert commentary proposals, and editorial partnership inquiries.</p>
+          </div>
+          <div style="padding:16px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);">
+            <strong style="color:var(--crimson-lt);font-size:13px;">Corrections</strong>
+            <p style="font-size:12.5px;color:var(--text-2);margin:5px 0 0;line-height:1.5;">Factual corrections, legal updates, and clarifications to published analysis. We respond to all substantive correction requests.</p>
+          </div>
+          <div style="padding:16px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);">
+            <strong style="color:var(--text-0);font-size:13px;">Research Collaboration</strong>
+            <p style="font-size:12.5px;color:var(--text-2);margin:5px 0 0;line-height:1.5;">Academic partnerships, practitioner roundtables, and joint research initiatives welcome.</p>
+          </div>
+        </div>
+        <div style="margin-top:24px;padding:20px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);">
+          <h5 style="font-size:13px;font-weight:700;color:var(--text-0);margin-bottom:12px;">Response Time</h5>
+          <p style="font-size:13px;color:var(--text-2);margin:0;line-height:1.6;">Editorial and collaboration inquiries are reviewed within 3–5 business days. Corrections are prioritised and addressed within 24 hours of verification.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.form-control { background:var(--bg-3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 14px;color:var(--text-0);font-size:14px;outline:none;width:100%;transition:border-color 0.2s;font-family:var(--font-body); }
+.form-control:focus { border-color:var(--crimson);box-shadow:0 0 0 3px var(--crimson-dim); }
+.form-control::placeholder { color:var(--text-3); }
+textarea.form-control { resize:vertical;min-height:130px; }
+@media (max-width:768px) { .contact-grid { grid-template-columns:1fr !important; } }
+</style>
+{% endblock %}

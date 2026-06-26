@@ -1,0 +1,541 @@
+{% extends "blog/base.html" %}
+{% load static %}
+{% load blog_tags %}
+{% block body_class %}index-page{% endblock %}
+
+{% block content %}
+
+<!-- ═══════════════════════════════════
+     HERO
+═══════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-gradient-1"></div>
+  <div class="hero-gradient-2"></div>
+  <div class="hero-gradient-3"></div>
+
+  <div class="hero-inner">
+    <!-- Left column -->
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        Independent Legal Technology Analysis
+      </div>
+      <h1 class="hero-h1">
+        Where <span class="accent">Law Meets</span><br>the Future of<br><span class="tech-blue">Technology</span>
+      </h1>
+      <p class="hero-sub">
+        Lex&Ledger decodes AI regulation, fintech compliance, blockchain law, and data privacy — rigorous, jargon-free analysis for lawyers, policymakers, executives, and investors.
+      </p>
+      <div class="hero-ctas">
+        <a href="{% url 'blog:category_all' %}" class="btn-primary-ll">
+          <i class="bi bi-collection"></i> Explore Articles
+        </a>
+        <a href="#newsletter" class="btn-outline-ll">
+          <i class="bi bi-envelope-paper"></i> Subscribe
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-val">{{ total_posts|default:"40" }}+</div>
+          <div class="hero-stat-lbl">Articles</div>
+        </div>
+        <div>
+          <div class="hero-stat-val">4</div>
+          <div class="hero-stat-lbl">Topic Areas</div>
+        </div>
+        <div>
+          <div class="hero-stat-val">100%</div>
+          <div class="hero-stat-lbl">Independent</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right column — featured card -->
+    <div class="hero-right">
+      {% with post=hero_posts.0 %}{% if post %}
+      <div class="hero-featured-card">
+        <div class="hero-card-image">
+          {% if post.featured_image|has_image %}
+          <img src="{{ post.featured_image.url }}" alt="{{ post.title }}">
+          {% else %}
+          <div class="post-img-placeholder" style="height:240px;">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.25;">
+              <line x1="32" y1="8" x2="32" y2="56" stroke="rgba(196,18,48,0.8)" stroke-width="2"/>
+              <line x1="16" y1="20" x2="48" y2="20" stroke="rgba(196,18,48,0.8)" stroke-width="2"/>
+              <line x1="16" y1="20" x2="16" y2="36" stroke="rgba(196,18,48,0.6)" stroke-width="1.5"/>
+              <line x1="48" y1="20" x2="48" y2="36" stroke="rgba(196,18,48,0.6)" stroke-width="1.5"/>
+              <path d="M11 36 Q16 42 21 36" stroke="rgba(196,18,48,0.6)" stroke-width="1.5" fill="none"/>
+              <path d="M43 36 Q48 42 53 36" stroke="rgba(196,18,48,0.6)" stroke-width="1.5" fill="none"/>
+            </svg>
+          </div>
+          {% endif %}
+        </div>
+        <div class="hero-card-body">
+          <span class="category-chip topic-chip chip-{{ post.pillar_slug }}">
+            {{ post.pillar_label }}
+          </span>
+          <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+          <p class="excerpt">{{ post.excerpt|truncatewords:22 }}</p>
+          <div class="hero-card-meta">
+            <span class="read-time"><i class="bi bi-clock" style="margin-right:4px;"></i>{{ post.read_time }} min</span>
+            <span>{{ post.published_at|date:"j M Y" }}</span>
+          </div>
+          <div class="hero-floating-badges">
+            {% for tag in post.tags.all|slice:":4" %}
+            <a href="{% url 'blog:tag' tag.slug %}" class="topic-chip" style="font-size:10px;">{{ tag.name }}</a>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <!-- Placeholder hero card -->
+      <div class="hero-featured-card">
+        <div class="hero-card-image">
+          <div class="post-img-placeholder" style="height:240px;">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.2;">
+              <line x1="40" y1="10" x2="40" y2="70" stroke="rgba(196,18,48,1)" stroke-width="2"/>
+              <line x1="20" y1="26" x2="60" y2="26" stroke="rgba(196,18,48,1)" stroke-width="2"/>
+              <line x1="20" y1="26" x2="20" y2="46" stroke="rgba(196,18,48,0.7)" stroke-width="1.5"/>
+              <line x1="60" y1="26" x2="60" y2="46" stroke="rgba(196,18,48,0.7)" stroke-width="1.5"/>
+              <path d="M14 46 Q20 54 26 46" stroke="rgba(196,18,48,0.7)" stroke-width="1.5" fill="none"/>
+              <path d="M54 46 Q60 54 66 46" stroke="rgba(196,18,48,0.7)" stroke-width="1.5" fill="none"/>
+            </svg>
+          </div>
+        </div>
+        <div class="hero-card-body">
+          <span class="category-chip chip-ai">AI Regulation</span>
+          <h3><a href="{% url 'blog:category_all' %}">The EU AI Act: A Compliance Guide for Legal Counsel</a></h3>
+          <p class="excerpt">Everything legal teams need to know about risk classification, prohibited practices, and building compliant AI governance frameworks.</p>
+          <div class="hero-card-meta">
+            <span class="read-time"><i class="bi bi-clock" style="margin-right:4px;"></i>12 min</span>
+            <span>Featured</span>
+          </div>
+        </div>
+      </div>
+      {% endif %}{% endwith %}
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     TOPIC FILTER BAR
+═══════════════════════════════════ -->
+<div class="topic-bar">
+  <div class="topic-bar-inner">
+    <a href="{% url 'blog:category_all' %}" class="topic-chip active" data-filter-chip="all"><i class="bi bi-grid-3x3-gap"></i> All Topics</a>
+    {% for p in all_pillars %}
+    <a href="{% url 'blog:category' p.slug %}" class="topic-chip"><i class="bi {{ p.icon }}"></i> {{ p.label }}</a>
+    {% endfor %}
+    <a href="{% url 'blog:search' %}" class="topic-chip"><i class="bi bi-search"></i> Search</a>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     FEATURED ARTICLE
+═══════════════════════════════════ -->
+<section class="section bg-alt">
+  <div class="container-ll">
+    <div class="section-header" data-animate>
+      <div class="section-eyebrow"><span>Editor's Pick</span></div>
+      <h2 class="section-title">Featured Analysis</h2>
+      <p class="section-sub">In-depth examination of the most consequential developments in law and technology.</p>
+    </div>
+
+    {% with post=featured_posts.0 %}{% if post %}
+    <div class="featured-article" data-animate data-animate-delay="1">
+      <div class="fa-img">
+        {% if post.featured_image|has_image %}
+        <img src="{{ post.featured_image.url }}" alt="{{ post.title }}">
+        {% else %}
+        <div class="post-img-placeholder" style="height:400px;">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none" style="opacity:0.2;">
+            <line x1="40" y1="10" x2="40" y2="70" stroke="rgba(196,18,48,1)" stroke-width="2"/>
+            <line x1="20" y1="26" x2="60" y2="26" stroke="rgba(196,18,48,1)" stroke-width="2"/>
+            <line x1="20" y1="26" x2="20" y2="46" stroke="rgba(196,18,48,0.7)" stroke-width="1.5"/>
+            <line x1="60" y1="26" x2="60" y2="46" stroke="rgba(196,18,48,0.7)" stroke-width="1.5"/>
+            <path d="M14 46 Q20 54 26 46" stroke="rgba(196,18,48,0.7)" stroke-width="1.5" fill="none"/>
+            <path d="M54 46 Q60 54 66 46" stroke="rgba(196,18,48,0.7)" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+        {% endif %}
+      </div>
+      <div class="fa-body">
+        <span class="category-chip topic-chip chip-{{ post.pillar_slug }}" style="margin-bottom:16px;display:inline-flex;">
+          {{ post.pillar_label }}
+        </span>
+        <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+        <p class="excerpt">{{ post.excerpt }}</p>
+        <div style="display:flex;gap:14px;font-size:11px;color:var(--text-2);margin-bottom:22px;align-items:center;">
+          <span style="color:var(--crimson);font-weight:600;"><i class="bi bi-clock" style="margin-right:4px;"></i>{{ post.read_time }} min read</span>
+          <span><i class="bi bi-calendar3" style="margin-right:4px;"></i>{{ post.published_at|date:"j M Y" }}</span>
+        </div>
+        <a href="{{ post.get_absolute_url }}" class="read-more">
+          Read Full Analysis <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+    {% else %}
+    <div class="featured-article" data-animate data-animate-delay="1">
+      <div class="fa-img">
+        <div class="post-img-placeholder" style="height:400px;">
+          <svg width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.18;">
+            <line x1="45" y1="10" x2="45" y2="80" stroke="rgba(196,18,48,1)" stroke-width="2.5"/>
+            <line x1="22" y1="28" x2="68" y2="28" stroke="rgba(196,18,48,1)" stroke-width="2.5"/>
+            <line x1="22" y1="28" x2="22" y2="52" stroke="rgba(196,18,48,0.7)" stroke-width="2"/>
+            <line x1="68" y1="28" x2="68" y2="52" stroke="rgba(196,18,48,0.7)" stroke-width="2"/>
+            <path d="M15 52 Q22 60 29 52" stroke="rgba(196,18,48,0.7)" stroke-width="2" fill="none"/>
+            <path d="M61 52 Q68 60 75 52" stroke="rgba(196,18,48,0.7)" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+      </div>
+      <div class="fa-body">
+        <span class="category-chip chip-fintech" style="margin-bottom:16px;display:inline-flex;">Fintech & Banking Law</span>
+        <h2><a href="{% url 'blog:category_all' %}">Basel IV and the Digital Banking Revolution: What General Counsel Need to Know</a></h2>
+        <p class="excerpt">The implementation of Basel IV capital requirements coincides with an unprecedented wave of digital banking innovation. This analysis examines how compliance teams can navigate increased capital buffers while supporting their institution's fintech ambitions.</p>
+        <div style="display:flex;gap:14px;font-size:11px;color:var(--text-2);margin-bottom:22px;">
+          <span style="color:var(--crimson);font-weight:600;"><i class="bi bi-clock" style="margin-right:4px;"></i>15 min read</span>
+          <span><i class="bi bi-calendar3" style="margin-right:4px;"></i>Jun 2025</span>
+        </div>
+        <a href="{% url 'blog:category_all' %}" class="read-more">Read Full Analysis <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+    {% endif %}{% endwith %}
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     LATEST ARTICLES GRID
+═══════════════════════════════════ -->
+<section class="section">
+  <div class="container-ll">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:44px;" data-animate>
+      <div>
+        <div class="section-eyebrow"><span>Latest</span></div>
+        <h2 class="section-title" style="margin-bottom:0;">Recent Articles</h2>
+      </div>
+      <a href="{% url 'blog:category_all' %}" class="btn-outline-ll" style="font-size:12px;padding:9px 18px;">
+        View All <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="articles-grid">
+      {% for post in latest_posts %}
+      <div class="article-card-wrapper" data-animate data-animate-delay="{{ forloop.counter }}">
+        <article class="article-card" data-pillar="{{ post.pillar_slug }}">
+          <div class="article-card-img">
+            {% if post.featured_image|has_image %}
+            <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" loading="lazy">
+            {% else %}
+            <div class="post-img-placeholder" style="min-height:180px;">
+              <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.2;">
+                <line x1="22" y1="5" x2="22" y2="39" stroke="rgba(196,18,48,1)" stroke-width="1.5"/>
+                <line x1="11" y1="13" x2="33" y2="13" stroke="rgba(196,18,48,1)" stroke-width="1.5"/>
+                <line x1="11" y1="13" x2="11" y2="24" stroke="rgba(196,18,48,0.7)" stroke-width="1.2"/>
+                <line x1="33" y1="13" x2="33" y2="24" stroke="rgba(196,18,48,0.7)" stroke-width="1.2"/>
+                <path d="M7.5 24 Q11 28 14.5 24" stroke="rgba(196,18,48,0.7)" stroke-width="1.2" fill="none"/>
+                <path d="M29.5 24 Q33 28 36.5 24" stroke="rgba(196,18,48,0.7)" stroke-width="1.2" fill="none"/>
+              </svg>
+            </div>
+            {% endif %}
+            <span class="category-chip chip-{{ post.pillar_slug }}" style="position:absolute;top:12px;left:12px;">{{ post.pillar_label }}</span>
+          </div>
+          <div class="article-card-body">
+            <a href="{{ post.get_absolute_url }}" class="article-card-title">{{ post.title }}</a>
+            <p class="article-card-excerpt">{{ post.excerpt }}</p>
+            <div class="article-card-meta">
+              <div class="author">
+                <div class="author-avatar">{{ post.author.get_full_name|default:post.author.username|first|upper }}</div>
+                {{ post.author.get_full_name|default:post.author.username }}
+              </div>
+              <div class="stats">
+                <span class="read-time"><i class="bi bi-clock"></i> {{ post.read_time }}m</span>
+                <span>{{ post.published_at|date:"d M" }}</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      {% empty %}
+      {% for item in "1234567"|make_list %}
+      <div class="article-card-wrapper" data-animate data-animate-delay="{{ forloop.counter }}">
+        <article class="article-card">
+          <div class="article-card-img">
+            <div class="post-img-placeholder" style="min-height:180px;">
+              <svg width="44" height="44" viewBox="0 0 44 44" fill="none" style="opacity:0.18;">
+                <line x1="22" y1="5" x2="22" y2="39" stroke="rgba(196,18,48,1)" stroke-width="1.5"/>
+                <line x1="11" y1="13" x2="33" y2="13" stroke="rgba(196,18,48,1)" stroke-width="1.5"/>
+              </svg>
+            </div>
+          </div>
+          <div class="article-card-body">
+            <a href="#" class="article-card-title">
+              {% if forloop.counter == 1 %}The SEC's New Crypto Disclosure Framework: Implications for Token Issuers
+              {% elif forloop.counter == 2 %}ChatGPT in Legal Practice: Professional Responsibility and Malpractice Risk
+              {% elif forloop.counter == 3 %}GDPR Article 22 and Automated Decision-Making: A Practitioner's Guide
+              {% elif forloop.counter == 4 %}Smart Contracts and the Statute of Frauds: Enforceability After Zulu v. Blockchain Inc.
+              {% elif forloop.counter == 5 %}Open Banking APIs: PSD3 Compliance Roadmap for EU Fintechs
+              {% elif forloop.counter == 6 %}AI-Powered Legal Research: Due Diligence Framework for Law Firms
+              {% else %}Startup Equity: SAFEs vs. Convertible Notes in the Current Rate Environment{% endif %}
+            </a>
+            <p class="article-card-excerpt">
+              {% if forloop.counter == 1 %}The SEC's guidance reshapes how digital asset companies approach public disclosure, creating new compliance obligations beyond traditional securities law.
+              {% elif forloop.counter == 2 %}As LLMs become embedded in legal workflows, bar associations issue guidance on competence obligations and professional responsibility implications.
+              {% elif forloop.counter == 3 %}Understanding when automated processing crosses the threshold into legally significant decision-making under GDPR — and what meaningful human oversight requires.
+              {% elif forloop.counter == 4 %}How courts are beginning to interpret smart contract validity, conditions of formation, and writing requirements for blockchain-based agreements.
+              {% elif forloop.counter == 5 %}A structured walkthrough of PSD3 technical standards, covering authentication requirements, API performance obligations, and fallback mechanisms.
+              {% elif forloop.counter == 6 %}Evaluating AI legal research platforms against professional competence standards — a practical framework for senior partners considering firm-wide deployment.
+              {% else %}Comparing SAFE notes and convertible instruments in light of rising interest rates, updated GAAP treatment, and post-SVB early-stage financing dynamics.{% endif %}
+            </p>
+            <div class="article-card-meta">
+              <div class="author">
+                <div class="author-avatar">K</div>
+                Karl M.
+              </div>
+              <div class="stats">
+                <span class="read-time"><i class="bi bi-clock"></i> {% cycle '8' '12' '10' '7' '14' '9' '11' %}m</span>
+                <span>Jun 2025</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     TOPICS NAVIGATION
+═══════════════════════════════════ -->
+<section class="section bg-alt">
+  <div class="container-ll">
+    <div class="section-header" style="text-align:center;" data-animate>
+      <div class="section-eyebrow" style="justify-content:center;"><span>Navigate</span></div>
+      <h2 class="section-title">Explore by Topic</h2>
+      <p class="section-sub" style="margin:0 auto;">Four subject areas spanning the full spectrum of technology law and legal innovation.</p>
+    </div>
+
+    <div class="topics-grid">
+      {% for p in all_pillars %}
+      <a href="{% url 'blog:category' p.slug %}" class="topic-card topic-{{ p.slug }}" data-animate data-animate-delay="{{ forloop.counter }}">
+        <div class="topic-icon"><i class="bi {{ p.icon }}"></i></div>
+        <h4>{{ p.label }}</h4>
+        <p>
+          {% if p.slug == 'ai' %}Regulation, governance, liability, and ethics of AI systems and algorithms.
+          {% elif p.slug == 'fintech' %}Banking law, payment systems, open finance, and regulatory compliance.
+          {% elif p.slug == 'data' %}Data protection frameworks, privacy rights, cybersecurity, and enforcement.
+          {% elif p.slug == 'startup' %}Venture capital, equity structures, sandboxes, and scaling legal strategy.
+          {% else %}Legal analysis and strategic insights for this emerging area.{% endif %}
+        </p>
+        <span class="count">{{ p.count }} article{{ p.count|pluralize }} →</span>
+      </a>
+      {% endfor %}
+      <a href="{% url 'blog:category_all' %}" class="topic-card topic-blockchain" data-animate data-animate-delay="5">
+        <div class="topic-icon"><i class="bi bi-link-45deg"></i></div>
+        <h4>Blockchain & Crypto</h4>
+        <p>Securities classification, DeFi regulation, NFT law, and digital asset regulatory treatment.</p>
+        <span class="count">Explore →</span>
+      </a>
+      <a href="{% url 'blog:category_all' %}" class="topic-card topic-policy" data-animate data-animate-delay="6">
+        <div class="topic-icon"><i class="bi bi-building-check"></i></div>
+        <h4>Policy & Ethics</h4>
+        <p>Tech policy analysis, ethical frameworks for emerging technologies, and regulatory economics.</p>
+        <span class="count">Explore →</span>
+      </a>
+      <a href="{% url 'blog:category_all' %}" class="topic-card topic-privacy" data-animate data-animate-delay="7">
+        <div class="topic-icon"><i class="bi bi-eye-slash"></i></div>
+        <h4>Legal Innovation</h4>
+        <p>Legal tech tools, practice transformation, access to justice, and the future of the profession.</p>
+        <span class="count">Explore →</span>
+      </a>
+      <a href="{% url 'blog:category_all' %}" class="topic-card topic-ethics" data-animate data-animate-delay="8">
+        <div class="topic-icon"><i class="bi bi-diagram-3"></i></div>
+        <h4>Startup Law</h4>
+        <p>Entity formation, fundraising, IP strategy, employment, and international market entry.</p>
+        <span class="count">Explore →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     TRENDING + SIDEBAR
+═══════════════════════════════════ -->
+<section class="section">
+  <div class="container-ll">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;">
+
+      <!-- Trending -->
+      <div data-animate>
+        <div class="section-eyebrow"><span>Trending</span></div>
+        <h2 class="section-title">Must-Read</h2>
+        <div class="trending-list">
+          {% for post in latest_posts|slice:":5" %}
+          <a href="{{ post.get_absolute_url }}" style="text-decoration:none;">
+            <div class="trending-item">
+              <span class="trending-num">0{{ forloop.counter }}</span>
+              <div class="trending-content">
+                <div class="trending-title">{{ post.title }}</div>
+                <div class="trending-meta">
+                  <span class="chip-{{ post.pillar_slug }}" style="font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;">{{ post.pillar_label }}</span>
+                  <span><i class="bi bi-clock" style="margin-right:3px;"></i>{{ post.read_time }} min</span>
+                </div>
+              </div>
+            </div>
+          </a>
+          {% empty %}
+          {% for title in "ABCDE"|make_list %}
+          <div class="trending-item">
+            <span class="trending-num">0{{ forloop.counter }}</span>
+            <div class="trending-content">
+              <div class="trending-title">
+                {% if forloop.counter == 1 %}The DORA Regulation: Operational Resilience Obligations for EU Financial Firms
+                {% elif forloop.counter == 2 %}Insider Trading and AI Trading Algorithms: Scienter in the Age of Machine Learning
+                {% elif forloop.counter == 3 %}Child Safety Online: DSA and CSAM Obligations for Platform Operators
+                {% elif forloop.counter == 4 %}NDAs in the AI Training Data Supply Chain: IP and Confidentiality Risks
+                {% else %}Cross-Border Data Transfers After Schrems III: Practical SCCs and TIA Guidance{% endif %}
+              </div>
+              <div class="trending-meta">
+                <span style="color:var(--crimson);font-size:10px;font-weight:700;text-transform:uppercase;">{% cycle 'Fintech' 'AI Reg' 'Policy' 'Data' 'Privacy' %}</span>
+                <span>{% cycle '9' '11' '7' '13' '10' %} min</span>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div>
+        <div class="sidebar-section" data-animate data-animate-delay="2">
+          <h5>Recent Articles</h5>
+          {% for post in recent_posts %}
+          <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);">
+            <div class="sidebar-thumb">
+              {% if post.featured_image|has_image %}
+              <img src="{{ post.featured_image.url }}" alt="">
+              {% else %}
+              <div class="sidebar-thumb-placeholder">⚖</div>
+              {% endif %}
+            </div>
+            <div style="flex:1;min-width:0;">
+              <a href="{{ post.get_absolute_url }}" style="font-size:12px;font-weight:600;color:var(--text-0);line-height:1.35;display:block;margin-bottom:4px;transition:color 0.2s;" onmouseover="this.style.color='var(--crimson)'" onmouseout="this.style.color='var(--text-0)'">{{ post.title|truncatewords:9 }}</a>
+              <span style="font-size:10px;color:var(--text-2);">{{ post.read_time }} min · {{ post.published_at|date:"d M" }}</span>
+            </div>
+          </div>
+          {% empty %}
+          <p style="font-size:12px;color:var(--text-2);text-align:center;padding:16px 0;">Articles coming soon.</p>
+          {% endfor %}
+        </div>
+
+        <div class="sidebar-section" data-animate data-animate-delay="3">
+          <h5>Popular Tags</h5>
+          <div class="tag-list">
+            {% for tag_name in "EU AI Act,GDPR,MiCA,DORA,FinTech,SEC,DeFi,LegalTech,Open Banking,AML,PSD3,FATF,Crypto,Data Privacy,Compliance,RegTech,VC Law,SAFE"|split:"," %}
+            <a href="{% url 'blog:search' %}?q={{ tag_name }}" class="tag-item">{{ tag_name }}</a>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     NEWSLETTER
+═══════════════════════════════════ -->
+<section id="newsletter" class="section" style="padding:0;">
+  <div class="newsletter-wrapper">
+    <div class="newsletter-inner">
+      <div class="section-eyebrow" style="justify-content:center;" data-animate><span>Stay Ahead</span></div>
+      <h2 class="newsletter-title" data-animate data-animate-delay="1">The intersection of law and technology, in your inbox.</h2>
+      <p class="newsletter-sub" data-animate data-animate-delay="2">
+        Join legal professionals, policymakers, and tech executives who rely on Lex&Ledger for authoritative, jargon-free analysis of AI regulation, fintech law, and the future of the legal landscape.
+      </p>
+      <form
+        action="{% url 'newsletter:subscribe' %}"
+        method="post"
+        class="newsletter-form ll-newsletter-form"
+        data-animate data-animate-delay="3"
+      >
+        {% csrf_token %}
+        {{ subscribe_form.website }}
+        <input type="email" name="email" placeholder="your@email.com" required autocomplete="email">
+        <button type="submit">Subscribe Free</button>
+      </form>
+      <p class="newsletter-disclaimer" data-animate data-animate-delay="4">No spam. Unsubscribe anytime. Editorial independence guaranteed.</p>
+      <div class="newsletter-features" data-animate data-animate-delay="4">
+        <span class="newsletter-feature"><i class="bi bi-check-circle-fill"></i> Weekly deep dives</span>
+        <span class="newsletter-feature"><i class="bi bi-check-circle-fill"></i> Regulatory alerts</span>
+        <span class="newsletter-feature"><i class="bi bi-check-circle-fill"></i> Case analysis</span>
+        <span class="newsletter-feature"><i class="bi bi-check-circle-fill"></i> Free forever</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     ABOUT
+═══════════════════════════════════ -->
+<section class="section bg-alt">
+  <div class="container-ll">
+    <div class="about-card" data-animate>
+      <div>
+        <div class="section-eyebrow"><span>About</span></div>
+        <h2>Independent. Rigorous. Forward-looking.</h2>
+        <p>Lex&Ledger exists because the convergence of law, AI, fintech, and emerging technology demands analysis that is simultaneously legally precise and technologically literate — speaking to lawyers, founders, regulators, and investors alike.</p>
+        <p>Long-form analysis, practitioner guides, regulatory breakdowns, and strategic commentary. No press releases. No sponsored content. No both-sidesism on settled questions.</p>
+        <a href="{% url 'blog:about' %}" class="learn-more">Our editorial standards <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="about-visual">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="28" y1="6" x2="28" y2="50" stroke="var(--text-0)" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+          <line x1="14" y1="17" x2="42" y2="17" stroke="var(--text-0)" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+          <line x1="14" y1="17" x2="14" y2="31" stroke="var(--text-0)" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+          <line x1="42" y1="17" x2="42" y2="31" stroke="var(--text-0)" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+          <path d="M9 31 Q14 37 19 31" stroke="var(--text-0)" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+          <path d="M37 31 Q42 37 47 31" stroke="var(--text-0)" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════
+     RESOURCES
+═══════════════════════════════════ -->
+<section class="section">
+  <div class="container-ll">
+    <div class="section-header" style="text-align:center;" data-animate>
+      <div class="section-eyebrow" style="justify-content:center;"><span>Toolkit</span></div>
+      <h2 class="section-title">Resources & References</h2>
+    </div>
+    <div class="resources-grid">
+      <a href="{% url 'blog:search' %}?q=AI+regulation" class="resource-card" data-animate>
+        <i class="bi bi-cpu text-violet"></i>
+        <h6>AI Regulation Glossary</h6>
+        <p>Key definitions across EU AI Act, NIST, and international frameworks</p>
+      </a>
+      <a href="{% url 'blog:search' %}?q=fintech+compliance" class="resource-card" data-animate data-animate-delay="1">
+        <i class="bi bi-bank text-cyan"></i>
+        <h6>Fintech Compliance Guide</h6>
+        <p>PSD3, DORA, open banking, and payments regulation essentials</p>
+      </a>
+      <a href="{% url 'blog:search' %}?q=crypto+blockchain" class="resource-card" data-animate data-animate-delay="2">
+        <i class="bi bi-currency-bitcoin" style="color:var(--text-0);"></i>
+        <h6>Crypto Law Tracker</h6>
+        <p>SEC, CFTC, and global regulatory classifications for digital assets</p>
+      </a>
+      <a href="{% url 'blog:search' %}?q=data+privacy+GDPR" class="resource-card" data-animate data-animate-delay="3">
+        <i class="bi bi-shield-lock text-cyan"></i>
+        <h6>Privacy Law Index</h6>
+        <p>GDPR, CCPA, and comparative data protection law reference</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

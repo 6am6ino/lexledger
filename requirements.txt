@@ -1,0 +1,27 @@
+# ── Core ─────────────────────────────────────────────────────
+django>=4.2,<5.2
+gunicorn>=21.0
+
+# ── Static files ─────────────────────────────────────────────
+whitenoise[brotli]>=6.0
+
+# ── Images ───────────────────────────────────────────────────
+pillow>=10.0
+
+# ── Content ──────────────────────────────────────────────────
+python-slugify>=8.0
+markdown>=3.5
+bleach>=6.0
+django-taggit>=5.0
+
+# ── Environment variables ────────────────────────────────────
+python-dotenv>=1.0
+
+# ── Production database (Postgres) ───────────────────────────
+# Uncomment for Railway / Render / Heroku deployments:
+# dj-database-url>=2.1
+# psycopg[binary]>=3.1
+
+# ── Optional: Redis cache ─────────────────────────────────────
+# Uncomment if REDIS_URL is set:
+# django-redis>=5.4

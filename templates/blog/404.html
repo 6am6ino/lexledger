@@ -1,0 +1,22 @@
+{% extends "blog/base.html" %}
+{% block title %}{% if server_error %}500 Server Error{% else %}404 Not Found{% endif %} — Lex&Ledger{% endblock %}
+{% block content %}
+<section style="min-height:70vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 24px;">
+  <div>
+    <div style="font-size:7rem;line-height:1;margin-bottom:16px;background:linear-gradient(135deg,var(--crimson),var(--rose));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-family:var(--font-display);font-weight:700;">
+      {% if server_error %}500{% else %}404{% endif %}
+    </div>
+    <h1 style="font-family:var(--font-display);font-size:1.8rem;color:var(--text-0);margin-bottom:12px;">
+      {% if server_error %}Server Error{% else %}Page Not Found{% endif %}
+    </h1>
+    <p style="color:var(--text-2);font-size:1rem;max-width:400px;margin:0 auto 32px;line-height:1.7;">
+      {% if server_error %}Something went wrong on our end. Please try again shortly.
+      {% else %}The page you're looking for doesn't exist or has been moved.{% endif %}
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a href="{% url 'blog:index' %}" class="btn-primary-ll"><i class="bi bi-house"></i> Back to Home</a>
+      <a href="{% url 'blog:search' %}" class="btn-outline-ll"><i class="bi bi-search"></i> Search Articles</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

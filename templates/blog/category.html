@@ -1,0 +1,96 @@
+{% extends "blog/base.html" %}
+{% load static %}
+{% load blog_tags %}
+
+{% block title %}{% if current_pillar_slug %}{{ current_pillar_slug|title }} Law{% else %}All Articles{% endif %} — Lex&Ledger{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section style="padding:60px 0 40px;background:var(--bg-1);border-bottom:1px solid var(--border);">
+  <div class="container-ll">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+      <a href="{% url 'blog:index' %}" style="font-size:13px;color:var(--text-3);display:flex;align-items:center;gap:5px;"><i class="bi bi-house"></i></a>
+      <span style="color:var(--text-3);">/</span>
+      <span style="font-size:13px;color:var(--text-2);">{% if current_pillar_slug %}{{ current_pillar_slug|title }}{% else %}All Articles{% endif %}</span>
+    </div>
+    <h1 style="font-family:var(--font-display);font-size:2.2rem;color:var(--text-0);margin-bottom:10px;">
+      {% if current_pillar_slug %}
+        {% for p in all_pillars %}{% if p.slug == current_pillar_slug %}{{ p.label }}{% endif %}{% endfor %}
+      {% else %}All Articles{% endif %}
+    </h1>
+    <p style="color:var(--text-2);font-size:1rem;">{{ page_obj.paginator.count }} article{{ page_obj.paginator.count|pluralize }}</p>
+
+    <!-- Filter chips -->
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;">
+      <a href="{% url 'blog:category_all' %}" class="topic-chip {% if not current_pillar_slug %}active{% endif %}"><i class="bi bi-grid-3x3-gap"></i> All</a>
+      {% for p in all_pillars %}
+      <a href="{% url 'blog:category' p.slug %}" class="topic-chip {% if p.slug == current_pillar_slug %}active{% endif %}">
+        <i class="bi {{ p.icon }}"></i> {{ p.label }}
+        <span style="margin-left:4px;opacity:0.6;">({{ p.count }})</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-ll">
+    <div class="articles-grid">
+      {% for post in posts %}
+      <div data-animate data-animate-delay="{{ forloop.counter|add:'0' }}">
+        <article class="article-card">
+          <div class="article-card-img">
+            {% if post.featured_image|has_image %}
+            <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" loading="lazy">
+            {% else %}
+            <div class="post-img-placeholder" style="min-height:180px;background:linear-gradient(135deg,var(--bg-3),var(--rose));"></div>
+            {% endif %}
+            <span class="category-chip topic-chip chip-{{ post.pillar_slug }}" style="position:absolute;top:12px;left:12px;">{{ post.pillar_label }}</span>
+          </div>
+          <div class="article-card-body">
+            <a href="{{ post.get_absolute_url }}" class="article-card-title">{{ post.title }}</a>
+            <p class="article-card-excerpt">{{ post.excerpt }}</p>
+            <div class="article-card-meta">
+              <div class="author">
+                <div class="author-avatar">{{ post.author.get_full_name|default:post.author.username|first|upper }}</div>
+                {{ post.author.get_full_name|default:post.author.username }}
+              </div>
+              <div class="stats">
+                <span class="read-time"><i class="bi bi-clock"></i> {{ post.read_time }}m</span>
+                <span>{{ post.published_at|date:"d M Y" }}</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      {% empty %}
+      <div style="grid-column:1/-1;text-align:center;padding:60px 0;color:var(--text-3);">
+        <i class="bi bi-journal-x" style="font-size:3rem;display:block;margin-bottom:16px;opacity:0.4;"></i>
+        <h3 style="color:var(--text-2);">No articles yet in this section</h3>
+        <p>Check back soon — we're adding new analysis regularly.</p>
+        <a href="{% url 'blog:index' %}" class="btn-outline-ll" style="margin-top:20px;display:inline-flex;">← Back to Home</a>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if page_obj.has_other_pages %}
+    <div class="pagination">
+      {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}" class="page-link"><i class="bi bi-chevron-left"></i></a>
+      {% endif %}
+      {% for num in page_obj.paginator.page_range %}
+        {% if page_obj.number == num %}
+        <span class="page-link active">{{ num }}</span>
+        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+        <a href="?page={{ num }}" class="page-link">{{ num }}</a>
+        {% endif %}
+      {% endfor %}
+      {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}" class="page-link"><i class="bi bi-chevron-right"></i></a>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
