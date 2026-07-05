@@ -19,8 +19,8 @@ python-dotenv>=1.0
 
 # ── Production database (Postgres) ───────────────────────────
 # Uncomment for Railway / Render / Heroku deployments:
-# dj-database-url>=2.1
-# psycopg[binary]>=3.1
+dj-database-url>=2.1
+psycopg[binary]>=3.1
 
 # ── Optional: Redis cache ─────────────────────────────────────
 # Uncomment if REDIS_URL is set:
