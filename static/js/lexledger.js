@@ -139,6 +139,50 @@
     });
   };
 
+  /* ── Comment Form (AJAX) ─────────────────────────────────── */
+  const initCommentForm = () => {
+    const form = document.getElementById('comment-form');
+    if (!form) return;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const resp = await fetch(form.action || window.location.href, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        });
+        const json = await resp.json();
+        showToast(json.message || 'Comment submitted!', json.ok ? 'success' : 'error');
+        if (json.ok) form.reset();
+      } catch {
+        showToast('Something went wrong — please try again.', 'error');
+      }
+    });
+  };
+
+  /* ── Contact Form (AJAX) ────────────────────────────────── */
+  const initContactForm = () => {
+    document.querySelectorAll('form').forEach(form => {
+      const btn = form.querySelector('button');
+      if (!btn || !btn.textContent.includes('Send Message')) return;
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          const resp = await fetch(form.action || window.location.href, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+          });
+          const json = await resp.json();
+          showToast(json.message || 'Message sent!', json.ok ? 'success' : 'error');
+          if (json.ok) form.reset();
+        } catch {
+          showToast('Something went wrong — please try again.', 'error');
+        }
+      });
+    });
+  };
+
   /* ── Toast ─────────────────────────────────────────────── */
   const showToast = (msg, type = 'success') => {
     let c = document.getElementById('toast-container');
@@ -159,6 +203,7 @@
       setTimeout(() => t.remove(), 300);
     }, 4000);
   };
+  window.showToast = showToast;
 
   /* ── Smooth Anchor Scroll ──────────────────────────────── */
   const initSmoothScroll = () => {
@@ -357,6 +402,8 @@
     initAnimations();
     initTopicFilter();
     initNewsletterForms();
+    initCommentForm();
+    initContactForm();
     initSmoothScroll();
     initBackBtn();
     initCardStagger();

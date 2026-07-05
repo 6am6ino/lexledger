@@ -205,7 +205,7 @@
         <div class="sidebar-section" style="margin-top:16px;">
           <h5>Recent Articles</h5>
           {% for rpost in recent_posts %}
-          <div style="padding:10px 0;border-bottom:1px solid var(--border);last-child:no-border;">
+          <div style="padding:10px 0;border-bottom:1px solid var(--border);">
             <a href="{{ rpost.get_absolute_url }}" style="font-size:13px;font-weight:500;color:var(--text-1);line-height:1.4;display:block;margin-bottom:4px;transition:color 0.2s;" onmouseover="this.style.color='var(--crimson)'" onmouseout="this.style.color='var(--text-1)'">{{ rpost.title|truncatewords:9 }}</a>
             <span style="font-size:11px;color:var(--text-3);">{{ rpost.read_time }} min · {{ rpost.published_at|date:"d M" }}</span>
           </div>

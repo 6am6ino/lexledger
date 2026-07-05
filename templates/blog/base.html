@@ -10,10 +10,10 @@
   <meta property="og:description" content="{% block og_description %}Where Law Meets the Future of Technology{% endblock %}">
   <meta property="og:type"        content="{% block og_type %}website{% endblock %}">
   <meta property="og:site_name"   content="Lex&Ledger">
-  {% block og_image %}<meta property="og:image" content="{% static 'img/og-default.jpg' %}">{% endblock %}
+  {% block og_image %}<meta property="og:image" content="{% static 'img/og-default.svg' %}">{% endblock %}
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="{{ request.build_absolute_uri }}">
-  <link rel="icon" href="{% static 'img/favicon.png' %}" type="image/png">
+  <link rel="icon" href="{% static 'img/logo.svg' %}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Revitalized type system: Instrument Serif (editorial) · DM Sans (body) · Space Grotesk (UI) -->
@@ -22,7 +22,7 @@
   <link href="{% static 'css/lexledger.css' %}" rel="stylesheet">
   {% block extra_css %}{% endblock %}
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
 
 <!-- Reading Progress -->
 <div id="reading-progress"></div>
